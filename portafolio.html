@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Portafolio · Arquitectura de Software</title>
+<style>
+  :root {
+    --bg: #f5f7ff;
+    --surface: #ffffff;
+    --surface2: #eef0ff;
+    --border: #dde2ff;
+    --accent:  #2d4fff;
+    --accent2: #7c3aed;
+    --accent3: #059669;
+    --accent4: #d97706;
+    --text: #1a1d3a;
+    --muted: #6b7280;
+    --unit1: #2d4fff;
+    --unit2: #7c3aed;
+    --unit3: #059669;
+    --unit4: #d97706;
+    --shadow: 0 2px 16px rgba(45,79,255,.10);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* ── DIAGONAL BG STRIPES ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background: repeating-linear-gradient(
+      -55deg,
+      transparent,
+      transparent 38px,
+      rgba(45,79,255,.025) 38px,
+      rgba(45,79,255,.025) 39px
+    );
+  }
+
+  /* ── TOP BAR ── */
+  .topbar {
+    background: var(--accent);
+    height: 5px;
+    background: linear-gradient(90deg, var(--unit1), var(--unit2), var(--unit3), var(--unit4));
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: #ffffff;
+    border-bottom: 2px solid var(--border);
+    box-shadow: 0 2px 12px rgba(45,79,255,.07);
+    padding: 0 2rem;
+    display: flex; align-items: center; gap: 1.5rem; height: 62px;
+  }
+
+  .nav-logo {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: .85rem; font-weight: 700;
+    color: var(--accent); letter-spacing: .04em;
+    text-decoration: none;
+    display: flex; align-items: center; gap: .5rem;
+  }
+  .nav-logo-icon {
+    width: 32px; height: 32px; background: var(--accent);
+    border-radius: 8px; display: flex; align-items: center;
+    justify-content: center; color: #fff; font-size: .8rem; font-weight: 700;
+  }
+
+  .nav-links { display: flex; gap: .25rem; margin-left: auto; }
+  .nav-link {
+    font-family: Arial, Helvetica, sans-serif; font-size: .8rem;
+    color: var(--muted); text-decoration: none; padding: .45rem .9rem;
+    border-radius: 7px; transition: all .18s; font-weight: 600;
+  }
+  .nav-link:hover { color: var(--accent); background: var(--surface2); }
+
+  /* ── WRAPPER ── */
+  .wrapper { position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 4rem 0 3.5rem;
+    display: grid; grid-template-columns: 1fr 280px; gap: 3rem; align-items: center;
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: .5rem;
+    font-size: .72rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase;
+    color: var(--accent);
+    background: rgba(45,79,255,.08); border: 1.5px solid rgba(45,79,255,.18);
+    padding: .35rem .85rem; border-radius: 6px; margin-bottom: 1.25rem;
+  }
+  .hero-badge-dot {
+    width: 7px; height: 7px; border-radius: 50%; background: var(--accent);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)} }
+
+  .hero h1 {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: clamp(2rem, 4.5vw, 3.5rem);
+    font-weight: 900; line-height: 1.08;
+    letter-spacing: -.01em; color: var(--text);
+  }
+  .hero h1 span { color: var(--accent); }
+
+  .hero-sub {
+    margin-top: 1rem; color: var(--muted); font-size: .93rem;
+    max-width: 480px; line-height: 1.75;
+  }
+
+  .hero-stats {
+    margin-top: 2rem;
+    display: flex; gap: 0; border: 1.5px solid var(--border);
+    border-radius: 10px; overflow: hidden; width: fit-content;
+    background: var(--surface);
+  }
+  .hero-stat {
+    padding: .85rem 1.4rem; display: flex; flex-direction: column;
+    align-items: center; gap: .2rem;
+    border-right: 1.5px solid var(--border);
+  }
+  .hero-stat:last-child { border-right: none; }
+  .hero-stat strong { font-size: 1.6rem; font-weight: 900; color: var(--accent); line-height: 1; }
+  .hero-stat small { font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+
+  /* ── INFO CARD ── */
+  .info-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 14px; overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .info-card-header {
+    background: var(--accent); padding: .9rem 1.25rem;
+    font-size: .75rem; font-weight: 700; color: #fff;
+    letter-spacing: .07em; text-transform: uppercase;
+  }
+  .info-card-body { padding: 1.1rem 1.25rem; display: flex; flex-direction: column; gap: .85rem; }
+  .info-row { display: flex; flex-direction: column; gap: .2rem; }
+  .info-label { font-size: .65rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--accent); }
+  .info-value { font-size: .85rem; color: var(--text); font-weight: 500; }
+  .info-divider { height: 1px; background: var(--border); }
+
+  /* ── SECTION HEADING ── */
+  .section-heading {
+    display: flex; align-items: center; gap: 1rem; margin-bottom: 1.75rem;
+  }
+  .section-heading h2 {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1.35rem; font-weight: 900; color: var(--text); white-space: nowrap;
+  }
+  .section-line { flex: 1; height: 2px; background: var(--border); }
+
+  /* ── UNIT TABS ── */
+  .units-tabs {
+    display: grid; grid-template-columns: repeat(4,1fr);
+    gap: .6rem; margin-bottom: 1.75rem;
+  }
+  .unit-tab {
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: 10px; padding: .9rem 1rem;
+    cursor: pointer; transition: all .2s;
+    display: flex; flex-direction: column; gap: .3rem;
+    box-shadow: 0 1px 4px rgba(0,0,0,.04);
+  }
+  .unit-tab:hover { border-color: var(--tab-color); transform: translateY(-2px); box-shadow: 0 4px 14px rgba(0,0,0,.08); }
+  .unit-tab.active {
+    background: var(--tab-color);
+    border-color: var(--tab-color);
+    box-shadow: 0 4px 18px rgba(0,0,0,.15);
+  }
+  .unit-tab-num {
+    font-size: .65rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--tab-color); transition: color .2s;
+  }
+  .unit-tab.active .unit-tab-num { color: rgba(255,255,255,.75); }
+  .unit-tab-name {
+    font-size: .9rem; font-weight: 800; color: var(--text); transition: color .2s;
+  }
+  .unit-tab.active .unit-tab-name { color: #fff; }
+
+  /* ── PANELS ── */
+  .unit-panel { display: none; }
+  .unit-panel.active { display: block; animation: fadeUp .3s ease; }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none} }
+
+  /* ── WEEKS GRID ── */
+  .weeks-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 1.2rem; }
+
+  /* ── WEEK CARD ── */
+  .week-card {
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: 12px; overflow: hidden;
+    transition: border-color .2s, transform .2s, box-shadow .2s;
+    box-shadow: 0 1px 6px rgba(0,0,0,.05);
+  }
+  .week-card:hover:not(.empty) {
+    border-color: var(--card-color);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 22px rgba(0,0,0,.1);
+  }
+
+  .week-card-top {
+    height: 5px;
+    background: var(--card-color, var(--accent));
+  }
+  .week-card.empty .week-card-top { opacity: .35; }
+
+  .week-card-head { padding: 1.2rem 1.4rem .9rem; }
+
+  .week-header-row { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; margin-bottom: .65rem; }
+
+  .week-num {
+    font-size: .65rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em;
+    color: var(--card-color, var(--accent));
+    background: rgba(45,79,255,.07); padding: .25rem .65rem;
+    border-radius: 5px; border: 1.5px solid;
+    border-color: var(--card-color, var(--accent));
+  }
+
+  .week-status {
+    font-size: .62rem; font-weight: 700; text-transform: uppercase; letter-spacing: .07em;
+    padding: .22rem .65rem; border-radius: 5px; border: 1.5px solid;
+  }
+  .week-status.done {
+    background: rgba(5,150,105,.08); color: #059669; border-color: rgba(5,150,105,.3);
+  }
+  .week-status.pending {
+    background: rgba(107,114,128,.07); color: var(--muted); border-color: var(--border);
+  }
+
+  .week-title {
+    font-size: 1rem; font-weight: 800; color: var(--text); margin-bottom: .4rem;
+  }
+  .week-desc { font-size: .82rem; color: var(--muted); line-height: 1.65; }
+
+  /* ── FILES ── */
+  .week-files { padding: .5rem 1.4rem 1.3rem; display: flex; flex-direction: column; gap: .5rem; }
+
+  .file-item {
+    display: flex; align-items: center; gap: .75rem;
+    background: var(--surface2); border: 1.5px solid var(--border);
+    border-radius: 8px; padding: .6rem .9rem;
+    transition: border-color .18s, background .18s;
+  }
+  .file-item:hover { border-color: var(--card-color, var(--accent)); background: #eef0ff; }
+
+  .file-icon {
+    width: 30px; height: 30px; border-radius: 7px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: .65rem; font-weight: 800; flex-shrink: 0; text-transform: uppercase;
+  }
+  .file-icon.pdf { background: #fef2f2; color: #dc2626; border: 1.5px solid #fecaca; }
+  .file-icon.img { background: #eff6ff; color: #2563eb; border: 1.5px solid #bfdbfe; }
+
+  .file-name { font-size: .8rem; color: var(--text); flex: 1; min-width: 0; font-weight: 600; }
+  .file-name small { display: block; font-size: .7rem; color: var(--muted); font-weight: 400; margin-top: .1rem; }
+
+  .file-actions { display: flex; gap: .35rem; flex-shrink: 0; }
+  .file-btn {
+    display: inline-flex; align-items: center; gap: .3rem;
+    font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em;
+    padding: .3rem .65rem; border-radius: 6px; border: 1.5px solid;
+    background: transparent; cursor: pointer; text-decoration: none; transition: all .18s;
+  }
+  .file-btn.download {
+    color: var(--card-color, var(--accent));
+    border-color: var(--card-color, var(--accent));
+  }
+  .file-btn.download:hover {
+    background: var(--card-color, var(--accent)); color: #fff;
+  }
+  .file-btn.view {
+    color: var(--muted); border-color: var(--border);
+  }
+  .file-btn.view:hover { color: var(--text); border-color: #aaa; background: #f3f4f6; }
+
+  /* ── EMPTY COMING ── */
+  .week-coming {
+    padding: .8rem 1.4rem 1.3rem;
+    font-size: .8rem; color: var(--muted); font-style: italic;
+    display: flex; align-items: center; gap: .4rem;
+  }
+  .week-coming::before { content: '⏳'; font-style: normal; }
+
+  /* ── FOOTER ── */
+  footer {
+    margin-top: 5rem;
+    background: var(--accent);
+    background: linear-gradient(135deg, #1a2fff 0%, #4f46e5 100%);
+    color: #fff; padding: 2.5rem;
+    border-radius: 16px 16px 0 0;
+  }
+  .footer-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem;
+  }
+  .footer-text strong { font-size: 1rem; font-weight: 800; display: block; margin-bottom: .3rem; }
+  .footer-text p { font-size: .82rem; opacity: .8; }
+  .footer-badge {
+    background: rgba(255,255,255,.15); border: 1.5px solid rgba(255,255,255,.25);
+    padding: .5rem 1.2rem; border-radius: 8px;
+    font-size: .75rem; font-weight: 700; letter-spacing: .07em;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; }
+    .info-card { display: none; }
+    .units-tabs { grid-template-columns: repeat(2,1fr); }
+    .weeks-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar"></div>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">
+    <div class="nav-logo-icon">AS</div>
+    ARQ. SOFTWARE
+  </a>
+  <div class="nav-links">
+    <a class="nav-link" href="#unidades">Unidades</a>
+    <a class="nav-link" href="#footer">Información</a>
+  </div>
+</nav>
+
+<div class="wrapper">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div>
+      <div class="hero-badge">
+        <div class="hero-badge-dot"></div>
+        Universidad Peruana Los Andes · Ing. Sistemas
+      </div>
+      <h1>Portafolio<br><span>Arquitectura</span><br>de Software</h1>
+      <p class="hero-sub">Documentación académica semanal — 4 unidades, 16 semanas. Fundamentos, patrones, diseño y desarrollo de sistemas escalables.</p>
+      <div class="hero-stats">
+        <div class="hero-stat"><strong>4</strong><small>Unidades</small></div>
+        <div class="hero-stat"><strong>16</strong><small>Semanas</small></div>
+        <div class="hero-stat"><strong>XP</strong><small>Metodología</small></div>
+        <div class="hero-stat"><strong>2026</strong><small>Período</small></div>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <div class="info-card-header">Información del Curso</div>
+      <div class="info-card-body">
+        <div class="info-row">
+          <div class="info-label">Asignatura</div>
+          <div class="info-value">Arquitectura de Software</div>
+        </div>
+        <div class="info-divider"></div>
+        <div class="info-row">
+          <div class="info-label">Docente</div>
+          <div class="info-value">Ing. Mg. Raúl Fernández Bejarano</div>
+        </div>
+        <div class="info-divider"></div>
+        <div class="info-row">
+          <div class="info-label">Estudiantes</div>
+          <div class="info-value">Quispe Victoria Yurian R.<br>Artica Pariona Brayan K.</div>
+        </div>
+        <div class="info-divider"></div>
+        <div class="info-row">
+          <div class="info-label">Sede</div>
+          <div class="info-value">Huancayo — Perú</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- UNITS SECTION -->
+  <section id="unidades">
+    <div class="section-heading">
+      <h2>Unidades de Aprendizaje</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="units-tabs">
+      <div class="unit-tab active" style="--tab-color:#2d4fff" onclick="showUnit(0)">
+        <span class="unit-tab-num">Unidad 01</span>
+        <span class="unit-tab-name">Fundamentos</span>
+      </div>
+      <div class="unit-tab" style="--tab-color:#7c3aed" onclick="showUnit(1)">
+        <span class="unit-tab-num">Unidad 02</span>
+        <span class="unit-tab-name">Patrones</span>
+      </div>
+      <div class="unit-tab" style="--tab-color:#059669" onclick="showUnit(2)">
+        <span class="unit-tab-num">Unidad 03</span>
+        <span class="unit-tab-name">Diseño</span>
+      </div>
+      <div class="unit-tab" style="--tab-color:#d97706" onclick="showUnit(3)">
+        <span class="unit-tab-num">Unidad 04</span>
+        <span class="unit-tab-name">Proyecto</span>
+      </div>
+    </div>
+
+    <!-- ── PANEL 1: FUNDAMENTOS ── -->
+    <div class="unit-panel active" id="panel-0">
+      <div class="weeks-grid">
+
+        <!-- S1 -->
+        <div class="week-card" style="--card-color:#2d4fff">
+          <div class="week-card-top"></div>
+          <div class="week-card-head">
+            <div class="week-header-row">
+              <span class="week-num" style="background:rgba(45,79,255,.07)">Semana 01</span>
+              <span class="week-status done">✓ Completado</span>
+            </div>
+            <h3 class="week-title">Fundamentos de la Arquitectura de Software</h3>
+            <p class="week-desc">Definición, rol del arquitecto, estilos arquitectónicos, principios clave y atributos de calidad. Diferencias entre arquitectura y diseño.</p>
+          </div>
+          <div class="week-files">
+            <div class="file-item">
+              <div class="file-icon pdf">PDF</div>
+              <div class="file-name">Resumen de Arquitectura<small>Síntesis de fundamentos · PDF</small></div>
+              <div class="file-actions">
+                <a class="file-btn download" href="RESUMEN_DE_AQUITECTURA.pdf" download>↓ Descargar</a>
+                <a class="file-btn view" href="RESUMEN_DE_AQUITECTURA.pdf" target="_blank">↗ Ver</a>
+              </div>
+            </div>
+            <div class="file-item">
+              <div class="file-icon img">IMG</div>
+              <div class="file-name">Mapa Mental — Fundamentos<small>Infografía visual · PNG</small></div>
+              <div class="file-actions">
+                <a class="file-btn download" href="Fundementos_de_la_arquitectura.png" download>↓ Descargar</a>
+                <a class="file-btn view" href="Fundementos_de_la_arquitectura.png" target="_blank">↗ Ver</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- S2 -->
+        <div class="week-card" style="--card-color:#2d4fff">
+          <div class="week-card-top"></div>
+          <div class="week-card-head">
+            <div class="week-header-row">
+              <span class="week-num" style="background:rgba(45,79,255,.07)">Semana 02</span>
+              <span class="week-status done">✓ Completado</span>
+            </div>
+            <h3 class="week-title">Estándares en la Arquitectura de Software</h3>
+            <p class="week-desc">ISO/IEC/IEEE 42010, ISO 25010, ISO 12207, CMMI. Marcos de referencia internacionales y metodología de implementación de estándares.</p>
+          </div>
+          <div class="week-files">
+            <div class="file-item">
+              <div class="file-icon pdf">PDF</div>
+              <div class="file-name">Estándares en Arquitectura<small>ISO, CMMI, marcos · PDF</small></div>
+              <div class="file-actions">
+                <a class="file-btn download" href="Estándares_en_la_Arquitectura_de_Software_.pdf" download>↓ Descargar</a>
+                <a class="file-btn view" href="Estándares_en_la_Arquitectura_de_Software_.pdf" target="_blank">↗ Ver</a>
+              </div>
+            </div>
+            <div class="file-item">
+              <div class="file-icon img">IMG</div>
+              <div class="file-name">Infografía — Estándares<small>Visualización de normas · PNG</small></div>
+              <div class="file-actions">
+                <a class="file-btn download" href="infografia_estandares_en_arquitectura.png" download>↓ Descargar</a>
+                <a class="file-btn view" href="infografia_estandares_en_arquitectura.png" target="_blank">↗ Ver</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- S3 -->
+        <div class="week-card" style="--card-color:#2d4fff">
+          <div class="week-card-top"></div>
+          <div class="week-card-head">
+            <div class="week-header-row">
+              <span class="week-num" style="background:rgba(45,79,255,.07)">Semana 03</span>
+              <span class="week-status done">✓ Completado</span>
+            </div>
+            <h3 class="week-title">Arquitectura Estratégica y Requerimientos</h3>
+            <p class="week-desc">Modularidad, cohesión, acoplamiento, trade-offs. Estilos y patrones. Modelado UML, C4. Casos de uso y requerimientos del sistema web.</p>
+          </div>
+          <div class="week-files">
+            <div class="file-item">
+              <div class="file-icon pdf">PDF</div>
+              <div class="file-name">Resumen Arquitectura Estratégica<small>UML, C4, patrones · PDF</small></div>
+              <div class="file-actions">
+                <a class="file-btn download" href="RESUMEN_ESTRATEGICA.pdf" download>↓ Descargar</a>
+                <a class="file-btn view" href="RESUMEN_ESTRATEGICA.pdf" target="_blank">↗ Ver</a>
+              </div>
+            </div>
+            <div class="file-item">
+              <div class="file-icon pdf">PDF</div>
+              <div class="file-name">Requerimientos de Casos de Uso<small>Sistema Polarizado Vehicular · PDF</small></div>
+              <div class="file-actions">
+                <a class="file-btn download" href="_Requerimientos_de_Casos_de_Uso.pdf" download>↓ Descargar</a>
+                <a class="file-btn view" href="_Requerimientos_de_Casos_de_Uso.pdf" target="_blank">↗ Ver</a>
+              </div>
+            </div>
+            <div class="file-item">
+              <div class="file-icon pdf">PDF</div>
+              <div class="file-name">Trabajo Grupal — Capítulo I<small>Planteamiento del problema · PDF</small></div>
+              <div class="file-actions">
+                <a class="file-btn download" href="Trabajao_Grupal.pdf" download>↓ Descargar</a>
+                <a class="file-btn view" href="Trabajao_Grupal.pdf" target="_blank">↗ Ver</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- S4 -->
+        <div class="week-card empty" style="--card-color:#2d4fff">
+          <div class="week-card-top"></div>
+          <div class="week-card-head">
+            <div class="week-header-row">
+              <span class="week-num" style="background:rgba(45,79,255,.07)">Semana 04</span>
+              <span class="week-status pending">Próximamente</span>
+            </div>
+            <h3 class="week-title">Documentación y Modelos Arquitectónicos</h3>
+            <p class="week-desc">Diagramas de despliegue, vistas arquitectónicas con ISO 42010, representación de componentes e interfaces.</p>
+          </div>
+          <div class="week-coming">Contenido en preparación</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── PANEL 2: PATRONES ── -->
+    <div class="unit-panel" id="panel-1">
+      <div class="weeks-grid">
+        <div class="week-card empty" style="--card-color:#7c3aed">
+          <div class="week-card-top"></div>
+          <div class="week-card-head">
+            <div class="week-header-row"><span class="week-num" style="color:#7c3aed;background:rgba(124,58,237,.07);border-color:#7c3aed">Semana 05</span><span class="week-status pending">Próximamente</span></div>
+            <h3 class="week-title">Patrones de Diseño — Creacionales</h3>
+            <p class="week-desc">Singleton, Factory, Builder, Prototype. Contexto de uso y ejemplos en sistemas reales.</p>
+          </div>
+          <div class="week-coming">Contenido en preparación</div>
+        </div>
+        <div class="week-card empty" style="--card-color:#7c3aed">
+          <div class="week-card-top"></div>
+          <div class="week-card-head">
+            <div class="week-header-row"><span class="week-num" style="color:#7c3aed;background:rgba(124,58,237,.07);border-color:#7c3aed">Semana 06</span><span class="week-status pending">Próximamente</span></div>
+            <h3 class="week-title">Patrones Estructurales</h3>
+            <p class="week-desc">Adapter, Decorator, Proxy, Facade, Composite. Aplicación en arquitecturas modernas.</p>
+          </div>
+          <div class="week-coming">Contenido en preparación</div>
+        </div>
+        <div class="week-card empty" style="--card-color:#7c3aed">
+          <div class="week-card-top"></div>
+          <div class="week-card-head">
+            <div class="week-header-row"><span class="week-num" style="color:#7c3aed;background:rgba(124,58,237,.07);border-color:#7c3aed">Semana 07</span><span class="week-status pending">Próximamente</span></div>
+            <h3 class="week-title">Patrones de Comportamiento</h3>
+            <p class="week-desc">Observer, Strategy, Command, Iterator, Mediator. Comunicación entre componentes.</p>
+          </div>
+          <div class="week-coming">Contenido en preparación</div>
+        </div>
+        <div class="week-card empty" style="--card-color:#7c3aed">
+          <div class="week-card-top"></div>
+          <div class="week-card-head">
+            <div class="week-header-row"><span class="week-num" style="color:#7c3aed;background:rgba(124,58,237,.07);border-color:#7c3aed">Semana 08</span><span class="week-status pending">Próximamente</span></div>
+            <h3 class="week-title">Patrones Modernos — MVC, MVVM, SOA</h3>
+            <p class="week-desc">Arquitecturas orientadas a servicios, event-driven, separación en capas cliente-servidor.</p>
+          </div>
+          <div class="week-coming">Contenido en preparación</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── PANEL 3: DISEÑO ── -->
+    <div class="unit-panel" id="panel-2">
+      <div class="weeks-grid">
+        <div class="week-card empty" style="--card-color:#059669">
+          <div class="week-card-top"></div>
+          <div class="week-card-head">
+            <div class="week-header-row"><span class="week-num" style="color:#059669;background:rgba(5,150,105,.07);border-color:#059669">Semana 09</span><span class="week-status pending">Próximamente</span></div>
+            <h3 class="week-title">Diseño con Microservicios</h3>
+            <p class="week-desc">Descomposición de sistemas monolíticos, comunicación entre servicios, API Gateway, tolerancia a fallos.</p>
+          </div>
+          <div class="week-coming">Contenido en preparación</div>
+        </div>
+        <div class="week-card empty" style="--card-color:#059669">
+          <div class="week-card-top"></div>
+          <div class="week-card-head">
+            <div class="week-header-row"><span class="week-num" style="color:#059669;background:rgba(5,150,105,.07);border-color:#059669">Semana 10</span><span class="week-status pending">Próximamente</span></div>
+            <h3 class="week-title">Seguridad en la Arquitectura</h3>
+            <p class="week-desc">Autenticación, autorización, cifrado, ISO 25010 seguridad. Estrategias de defensa en profundidad.</p>
+          </div>
+          <div class="week-coming">Contenido en preparación</div>
+        </div>
+        <div class="week-card empty" style="--card-color:#059669">
+          <div class="week-card-top"></div>
+          <div class="week-card-head">
+            <div class="week-header-row"><span class="week-num" style="color:#059669;background:rgba(5,150,105,.07);border-color:#059669">Semana 11</span><span class="week-status pending">Próximamente</span></div>
+            <h3 class="week-title">Escalabilidad y Rendimiento</h3>
+            <p class="week-desc">Balanceo de carga, caché distribuida, escalado horizontal vs vertical. Casos Netflix y Amazon.</p>
+          </div>
+          <div class="week-coming">Contenido en preparación</div>
+        </div>
+        <div class="week-card empty" style="--card-color:#059669">
+          <div class="week-card-top"></div>
+          <div class="week-card-head">
+            <div class="week-header-row"><span class="week-num" style="color:#059669;background:rgba(5,150,105,.07);border-color:#059669">Semana 12</span><span class="week-status pending">Próximamente</span></div>
+            <h3 class="week-title">Evaluación de Arquitecturas</h3>
+            <p class="week-desc">ATAM, CBAM, revisión de trade-offs. Métricas de calidad y técnicas de validación arquitectónica.</p>
+          </div>
+          <div class="week-coming">Contenido en preparación</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── PANEL 4: PROYECTO ── -->
+    <div class="unit-panel" id="panel-3">
+      <div class="weeks-grid">
+        <div class="week-card empty" style="--card-color:#d97706">
+          <div class="week-card-top"></div>
+          <div class="week-card-head">
+            <div class="week-header-row"><span class="week-num" style="color:#d97706;background:rgba(217,119,6,.07);border-color:#d97706">Semana 13</span><span class="week-status pending">Próximamente</span></div>
+            <h3 class="week-title">Diseño del Proyecto Final</h3>
+            <p class="week-desc">Definición de la arquitectura del sistema web de polarizado vehicular. Selección de patrones y tecnologías.</p>
+          </div>
+          <div class="week-coming">Contenido en preparación</div>
+        </div>
+        <div class="week-card empty" style="--card-color:#d97706">
+          <div class="week-card-top"></div>
+          <div class="week-card-head">
+            <div class="week-header-row"><span class="week-num" style="color:#d97706;background:rgba(217,119,6,.07);border-color:#d97706">Semana 14</span><span class="week-status pending">Próximamente</span></div>
+            <h3 class="week-title">Implementación del Sistema</h3>
+            <p class="week-desc">Desarrollo del sistema web: módulos de clientes, vehículos, servicios y ventas bajo metodología XP.</p>
+          </div>
+          <div class="week-coming">Contenido en preparación</div>
+        </div>
+        <div class="week-card empty" style="--card-color:#d97706">
+          <div class="week-card-top"></div>
+          <div class="week-card-head">
+            <div class="week-header-row"><span class="week-num" style="color:#d97706;background:rgba(217,119,6,.07);border-color:#d97706">Semana 15</span><span class="week-status pending">Próximamente</span></div>
+            <h3 class="week-title">Pruebas y Validación</h3>
+            <p class="week-desc">Testing funcional y no funcional, validación de requerimientos, correcciones y mejoras del sistema.</p>
+          </div>
+          <div class="week-coming">Contenido en preparación</div>
+        </div>
+        <div class="week-card empty" style="--card-color:#d97706">
+          <div class="week-card-top"></div>
+          <div class="week-card-head">
+            <div class="week-header-row"><span class="week-num" style="color:#d97706;background:rgba(217,119,6,.07);border-color:#d97706">Semana 16</span><span class="week-status pending">Próximamente</span></div>
+            <h3 class="week-title">Presentación y Sustentación Final</h3>
+            <p class="week-desc">Entrega del sistema completo, defensa técnica ante el docente y evaluadores. Documentación final.</p>
+          </div>
+          <div class="week-coming">Contenido en preparación</div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+</div>
+
+<!-- FOOTER -->
+<footer id="footer">
+  <div class="footer-inner">
+    <div class="footer-text">
+      <strong>Quispe Victoria Yurian Rodrigo &amp; Artica Pariona Brayan Keny</strong>
+      <p>Escuela Profesional de Ingeniería Sistemas y Computación<br>
+      Universidad Peruana Los Andes · Huancayo, Perú</p>
+    </div>
+    <div class="footer-badge">© 2026 · ARQ. SOFTWARE</div>
+  </div>
+</footer>
+
+<script>
+  function showUnit(idx) {
+    document.querySelectorAll('.unit-tab').forEach((t,i) => t.classList.toggle('active', i===idx));
+    document.querySelectorAll('.unit-panel').forEach((p,i) => p.classList.toggle('active', i===idx));
+  }
+</script>
+</body>
+</html>
